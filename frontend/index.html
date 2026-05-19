@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCluster — Sistem Rekomendasi Belajar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ░░ PARTICLE CANVAS ░░ -->
+  <canvas id="particles"></canvas>
+
+  <!-- ░░ HEADER ░░ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Edu<b>Cluster</b></span>
+      </div>
+      <nav class="nav-badge">
+        <span class="badge badge--algo">K-Means</span>
+        <span class="badge badge--clusters">3 Cluster</span>
+        <span class="badge badge--model" id="modelStatus">⬤ Memuat...</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero">
+    <div class="hero-eyebrow">Unsupervised Machine Learning</div>
+    <h1 class="hero-title">Sistem Rekomendasi<br /><span class="accent">Belajar Mahasiswa</span></h1>
+    <p class="hero-sub">Input nilai 7 mata kuliah, sistem akan mengelompokkan profil belajar Anda menggunakan algoritma <em>K-Means Clustering</em> dan memberikan rekomendasi yang dipersonalisasi.</p>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat"><span class="stat-val">3</span><span class="stat-lbl">Cluster</span></div>
+      <div class="stat-sep">|</div>
+      <div class="stat"><span class="stat-val">7</span><span class="stat-lbl">Mata Kuliah</span></div>
+      <div class="stat-sep">|</div>
+      <div class="stat"><span class="stat-val" id="statSil">—</span><span class="stat-lbl">Silhouette</span></div>
+    </div>
+  </section>
+
+  <!-- ░░ MAIN CARD ░░ -->
+  <main class="main-wrapper">
+    <div class="card form-card">
+      <div class="card-header">
+        <h2>Input Nilai Mata Kuliah</h2>
+        <p>Masukkan nilai akhir (0 – 100) untuk setiap mata kuliah</p>
+      </div>
+
+      <div class="input-grid" id="inputGrid">
+        <!-- JS-generated inputs -->
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn--ghost" id="btnReset" type="button">↺ Reset</button>
+        <button class="btn btn--fill" id="btnPredict" type="button">
+          <span class="btn-text">Analisis Cluster</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <!-- Inline error -->
+      <div class="inline-error" id="inlineError" hidden></div>
+    </div>
+
+    <!-- ░░ RESULT CARD ░░ -->
+    <div class="card result-card" id="resultCard" hidden>
+      <div class="result-header">
+        <div class="result-badge" id="resultBadge"></div>
+        <div class="result-meta">
+          <div class="result-cluster" id="resultCluster"></div>
+          <div class="result-kategori" id="resultKategori"></div>
+        </div>
+      </div>
+
+      <!-- Radar chart -->
+      <div class="chart-section">
+        <div class="chart-title">Profil Nilai</div>
+        <div class="radar-wrapper">
+          <svg id="radarChart" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+      </div>
+
+      <!-- Bar nilai -->
+      <div class="bars-section">
+        <div class="bars-title">Nilai per Mata Kuliah</div>
+        <div class="bars-list" id="barsList"></div>
+      </div>
+
+      <!-- Analisis -->
+      <div class="analisis-grid">
+        <div class="analisis-card analisis--lemah">
+          <div class="analisis-icon">⚠</div>
+          <div class="analisis-content">
+            <div class="analisis-label">Perlu Ditingkatkan</div>
+            <div class="analisis-items" id="terlemahItems"></div>
+          </div>
+        </div>
+        <div class="analisis-card analisis--kuat">
+          <div class="analisis-icon">✦</div>
+          <div class="analisis-content">
+            <div class="analisis-label">Nilai Terkuat</div>
+            <div class="analisis-items" id="terkuatItems"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rekomendasi -->
+      <div class="rekomendasi-box" id="rekomendasiBox">
+        <div class="rekom-icon">💡</div>
+        <div>
+          <div class="rekom-title">Rekomendasi Belajar</div>
+          <div class="rekom-text" id="rekomendasiText"></div>
+        </div>
+      </div>
+
+      <!-- Rata-rata -->
+      <div class="avg-display">
+        <span class="avg-label">Rata-rata Nilai Anda</span>
+        <span class="avg-value" id="avgValue">—</span>
+        <span class="avg-label">vs Rata-rata Cluster</span>
+        <span class="avg-cluster" id="avgCluster">—</span>
+      </div>
+
+      <button class="btn btn--ghost btn--full" id="btnRetry" type="button">← Ubah Nilai</button>
+    </div>
+  </main>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer">
+    <p>EduCluster • K-Means Clustering • Scikit-learn + Flask</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
